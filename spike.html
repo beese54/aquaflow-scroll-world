@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SPIKE — AquaFlow, scene 1 scrub test</title>
+  <meta name="description" content="One-scene spike: scroll-scrub validation for the water treatment journey." />
+  <style>
+    :root, .sw-root {
+      --sw-bg: #F0F3F6;          /* sampled from scene1.png corner */
+      --sw-ink: #1B3F8B;
+      --sw-ink-soft: #5A6B8C;
+      --sw-accent: #29ABE2;
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'AquaFlow', href: '#top' },
+      hint: 'scroll to follow the water',
+      diveScroll: 1.6,
+      sections: [
+        {
+          id: 'reservoir', label: 'Reservoir',
+          still: 'assets/stills/scene1.webp',
+          clip: 'assets/clips/desktop/leg1.mp4',
+          accent: '#29ABE2',
+          scroll: 1.8, linger: 0.35,
+          eyebrow: 'STAGE 01 — SOURCE',
+          title: 'It starts with rain.',
+          body: 'Rainfall gathers in the catchment reservoir. Raw water enters the intake and begins its journey to the waterworks.',
+          tags: ['Catchment', 'Raw water'],
+        },
+      ],
+      connectors: [],
+    });
+  </script>
+</body>
+</html>
