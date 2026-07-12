@@ -1,0 +1,49 @@
+{
+  "project": "immersive-water-treatment-landing-page",
+  "deliverable": "Standalone index.html: one continuous scroll-driven camera flight through 7 isometric diorama scenes following water from reservoir to city, per WaterTreatmentProcess_High-Res.png stages 1-8.",
+  "reference": "https://github.com/oso95/scroll-world (Claude Code skill; generates assets via Higgsfield)",
+  "architecture": {
+    "mode": "[ASSUMED: dive-in + connector (skill architecture B, floating dioramas)] camera dives into each diorama, connector clips travel along the water-pipe motif to the next scene",
+    "scroll_engine": "scrub-engine.js from scroll-world skill; scroll position seeks pre-rendered video clips served as in-memory blobs",
+    "output_format": "standalone index.html, framework-agnostic, no backend, no runtime API calls"
+  },
+  "generation": {
+    "image_model": "gpt_image_2 via Higgsfield, 3:2 aspect, 2k resolution",
+    "video_model": "seedance_2_0 via Higgsfield",
+    "asset_counts": { "stills": 7, "dive_in_clips": 7, "connector_clips": 6, "total_video_generations": 13 },
+    "retry_budget": "[ASSUMED: max 2 regenerations per asset before escalating to user]",
+    "spike_gate": "Scene 1 generated end-to-end (still + dive-in + encode + browser scrub) and approved by user BEFORE batch generation of scenes 2-7"
+  },
+  "brand_kit": {
+    "palette": "[ASSUMED: sampled from diagram] water blues #29ABE2 / #0071BC, deep navy #1B3F8B, coral accent #F0776B (section labels), leaf green #8CC63F, teal #00A99D, off-white background",
+    "logo": "none (generic, not a real utility)",
+    "typography": "[ASSUMED: rounded humanist sans (Nunito Sans or system-ui fallback), matching the diagram's friendly infographic tone]",
+    "art_direction": "isometric low-poly diorama, clean infographic feel, soft shadows, water rendered as luminous cyan; consistent camera elevation ~30deg across scenes; each diorama floats on transparent/soft background"
+  },
+  "scenes": [
+    { "id": 1, "png_stages": ["1 Reservoir Water"], "diorama": "rain clouds over a catchment reservoir ringed by trees; intake pipe exits frame", "camera": "dive from high aerial into the reservoir surface, following intake pipe", "copy": { "eyebrow": "STAGE 01 - SOURCE", "headline": "It starts with rain.", "body": "Rainfall gathers in the catchment reservoir. Raw water enters the intake and begins its journey to the waterworks." } },
+    { "id": 2, "png_stages": ["Waterworks", "2 Coagulation & Flocculation"], "diorama": "waterworks building beside an open mixing tank with rotating paddle", "camera": "dive past the waterworks facade into the swirling coagulation tank", "copy": { "eyebrow": "STAGE 02 - COAGULATION & FLOCCULATION", "headline": "Particles cling together.", "body": "Coagulant is dosed and gentle mixing binds fine impurities into heavier clusters called flocs." } },
+    { "id": 3, "png_stages": ["3 Sedimentation"], "diorama": "tall cylindrical sedimentation tank, floc particles settling to a sludge layer at the base", "camera": "dive down the tank's water column as particles sink past the camera", "copy": { "eyebrow": "STAGE 03 - SEDIMENTATION", "headline": "Gravity does the heavy lifting.", "body": "Flocs settle out of the water column, carrying the largest particles to the tank floor for removal." } },
+    { "id": 4, "png_stages": ["4 Filtration"], "diorama": "cutaway filter bed with layered media (sand/anthracite), water percolating through", "camera": "dive through the filter layers top to bottom", "copy": { "eyebrow": "STAGE 04 - FILTRATION", "headline": "Down to the finest grain.", "body": "Water passes through layered filter media, trapping the fine particles sedimentation leaves behind." } },
+    { "id": 5, "png_stages": ["5 Disinfection"], "diorama": "serpentine contact tank, water winding through baffles with a subtle glow", "camera": "glide along the winding contact channel", "copy": { "eyebrow": "STAGE 05 - DISINFECTION", "headline": "Nothing harmful survives.", "body": "Disinfectant works through the winding contact tank, inactivating bacteria and viruses." } },
+    { "id": 6, "png_stages": ["6 Biologically Activated Carbon (BAC)"], "diorama": "corrugated BAC vessel with porous carbon media, water filtering through", "camera": "dive into the carbon bed, macro on porous granules", "copy": { "eyebrow": "STAGE 06 - BAC", "headline": "Polished by nature.", "body": "Biologically activated carbon strips residual organics and the compounds that affect taste and odour." } },
+    { "id": 7, "png_stages": ["7 Chemical dosing", "8 Clear Water Tank", "Service Reservoir", "Population and Industries"], "diorama": "four dosing droppers (fluoride, ammonia, chlorine, lime) over a channel feeding a clear water tank; beyond it a service reservoir and a small town with homes, trees and industry", "camera": "follow the dosed water into the clear water tank, then pull up and out over the service reservoir to reveal the town - finale wide shot", "copy": { "eyebrow": "STAGE 07 - READY FOR THE CITY", "headline": "Balanced, stored, delivered.", "body": "Final dosing of fluoride, ammonia, chlorine and lime balances the water before it rests in the clear water tank and flows via service reservoirs to homes and industry." } }
+  ],
+  "encoding": {
+    "desktop": { "resolution": "1080p", "gop": 8, "crf": 20, "filter": "unsharp" },
+    "mobile": { "resolution": "720p", "gop": 4, "crf": 23, "enabled": true }
+  },
+  "non_functionals": {
+    "total_page_weight": "[ASSUMED: <= 80 MB desktop, <= 40 MB mobile] videos load as blobs with a loading progress state",
+    "browsers": "[ASSUMED: evergreen Chrome/Edge/Firefox/Safari, last 2 versions]",
+    "mobile_viewport": "usable at 390px width; touch scroll drives the scrub",
+    "reduced_motion": "prefers-reduced-motion users get static scene stills with copy, no video scrub",
+    "no_js_fallback": "[ASSUMED: <noscript> shows scene 1 still + copy list]"
+  },
+  "failure_behavior": {
+    "generation_failure": "retry up to retry_budget, then pause and surface to user; never silently substitute a mismatched asset",
+    "seam_mismatch": "if boundary-frame pixel diff exceeds threshold, regenerate connector using actual rendered boundary frames (skill seam rule)",
+    "runtime": "page is static; if a clip fails to load, section falls back to its still image"
+  },
+  "out_of_scope": ["deployment/hosting", "CMS or backend", "real brand/logo integration", "analytics", "i18n"]
+}
