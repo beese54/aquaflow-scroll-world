@@ -5,14 +5,14 @@ Process source: `WaterTreatmentProcess_High-Res.png` (8-stage flow, follow numbe
 
 ## Protocol routing (sonnet5-protocols)
 - [x] Pattern M — Requirements Interrogator (this planning phase)
-- [ ] Pattern N — Timeboxed Spike: validate pipeline end-to-end with ONE scene before spending credits on all scenes
+- [x] Pattern N — Timeboxed Spike: spike passed + user approved art direction 2026-07-12
 - [ ] Pattern C — Multi-Agent Feature Build: full build after spec approval
 - [ ] Pattern D — Adversarial Code Review: review assembled page before "done"
 - [ ] Pattern P — Release Gate: only if we deploy publicly
 
 ## Phase A — Environment & accounts
-- [ ] User creates Higgsfield account (higgsfield.ai) + workspace with credits  ← ONLY REMAINING BLOCKER
-- [ ] User runs `! higgsfield auth login` (interactive OAuth; CLI 1.1.13 already installed + audited)
+- [x] Higgsfield Start account created; workspace dbb4efb7, 210 credits
+- [x] `higgsfield auth login` completed 2026-07-12; workspace set
 - [x] Install ffmpeg + ffprobe (winget Gyan.FFmpeg 8.1.2; in user PATH)
 - [x] Install scroll-world skill — manual copy from audited clone f941ef9 (pins audited bytes)
 - [x] Pillow present (12.1.1)
@@ -26,7 +26,7 @@ Process source: `WaterTreatmentProcess_High-Res.png` (8-stage flow, follow numbe
 - [x] definition_of_done.md — seam continuity, scroll behavior, mobile, perf criteria
 - [x] progress_tracking.json — atomic task ledger
 - [x] init.sh — env bootstrap (ffmpeg check, higgsfield auth check, pillow)
-- [ ] GATE: user approves blueprint (B2)
+- [x] GATE: user approved blueprint (2026-07-12); arch-A amendment approved same day
 
 ## Architecture amendment (2026-07-12, user approved)
 Switched B (dive-in + 6 connectors, 13 videos, ~248cr) → **A (continuous forward take, 7 legs, ~140cr)**
@@ -35,19 +35,20 @@ flowing downstream. Pricing gate added: verify real per-model credit costs via C
 before any generation; fallbacks = mini tier → 6 scenes → wait for renewal.
 
 ## Phase C — Spike (1 scene, ~20 credits)
-- [ ] PRICING GATE: real credit costs from CLI; confirm ≤160cr projection
-- [ ] Generate 1 still + leg 0 (chain model per pricing gate), encode, scrub in browser
-- [ ] User approves art direction before batch generation
+- [x] PRICING GATE: stills 2cr, fast-720p-5s legs 17.5cr; projection 136.5cr PASS
+- [x] Spike still + leg 1 generated first-roll, encoded, scrubbed at localhost:8123/spike.html
+- [x] User approved art direction (C3 gate, 2026-07-12)
 
 ## Phase D — Full asset generation (architecture A)
-- [ ] Stills for scenes 2–7 (concurrent), review gate
+- [x] Stills 2–7 all first-roll (12cr); user approved all 7 (D2 gate)
 - [ ] Legs 1–6 SEQUENTIAL: extract prev leg's last frame → leg-gate eyeball check → chain as --start-image (log below)
 - [ ] Encode 7 legs native-res desktop (GOP 8, crf 20); 720p mobile variants
 - Leg-gate log:
   - Leg 1 (Reservoir): PASS — last frame is a centered, forward-facing close-up of the intake pipe mouth; ideal handoff for leg 2 "enter the pipe → emerge at waterworks". Source 1280x720@24fps, 5.04s; encoded 1.7 MB.
   - Leg 2 (Coagulation): PASS — ends low over the swirling tank, forward drift, paddle in frame; clean handoff.
-  - Leg 3 attempt 1: FAIL — mid-clip journey to sedimentation was perfect, but Seedance DISSOLVED BACK to the start frame in the final second (loop-closure quirk; ghosting visible at t=4.2s). Lesson: add "no dissolves, no fades, never looping back to the starting view" + "camera remains in [scene], never turns back" to every leg prompt. Applied to legs 3-7. Retry 1/2: PASS - anti-loop guard worked; ends inside sedimentation tank facing bright outlet passage. Leg 4 in flight.
-- Credit log: 210 start → 208 (still 1) → 190.5 (leg 1) → 178.5 (stills 2-7) → 161 (leg 2) → 143.5 (leg 3 attempt 1, FAILED) -> 126 (leg 3 retry PASS). Projected end-reserve ~56.
+  - Leg 3 attempt 1: FAIL — mid-clip journey to sedimentation was perfect, but Seedance DISSOLVED BACK to the start frame in the final second (loop-closure quirk; ghosting visible at t=4.2s). Lesson: add "no dissolves, no fades, never looping back to the starting view" + "camera remains in [scene], never turns back" to every leg prompt. Applied to legs 3-7. Retry 1/2: PASS - anti-loop guard worked; ends inside sedimentation tank facing bright outlet passage.
+  - Leg 4 (Filtration): PASS - descends sand/anthracite/gravel layers, ends forward glide in bright clear-water channel; no loop-back. Leg 5 in flight.
+- Credit log: 210 start → 208 (still 1) → 190.5 (leg 1) → 178.5 (stills 2-7) → 161 (leg 2) → 143.5 (leg 3 attempt 1, FAILED) -> 126 (leg 3 retry PASS) -> 108.5 (leg 4 PASS). Projected end-reserve ~56.
 
 ## Phase E — Page assembly & QA
 - [ ] scrub-engine.js config: sections, clips, connectors, pacing, copy
