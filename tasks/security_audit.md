@@ -33,3 +33,16 @@
 ## Verdict
 
 **CLEAN — approved to install.** No malicious code, no auto-executing components, no exfiltration, no prompt injection. Prefer manual install from the audited clone to pin the exact audited bytes.
+
+---
+
+# Addendum: Higgsfield CLI audit (2026-07-12)
+
+**Scope:** npm package `@higgsfield/cli@1.1.13` — tarball fetched via `npm pack` and inspected BEFORE any script execution.
+
+- **Authenticity:** maintainers carry `@higgsfield.ai` emails; repo `github.com/higgsfield-ai/cli` (official org, 395 stars, 59 releases, v1.1.13 released 2026-07-11). Distinct from unofficial lookalikes (`higgsfield-cli` on PyPI, community forks) — those were avoided.
+- **Package contents (all 6 files read):** `install.js` postinstall downloads the version-pinned `hf_1.1.13_windows_amd64.tar.gz` over HTTPS from the official GitHub release and extracts `hf.exe` into its own `vendor/` dir only; `bin/run.js` spawns that binary; no telemetry, no PATH tampering, no access outside the package dir. CLEAN.
+- **Residual risk (accepted):** the prebuilt `hf.exe` binary is not source-auditable here (vendor states source at `higgsfield-ai/cli-src`) — trusted-vendor decision, equivalent to trusting the ffmpeg build from winget/Gyan.
+- **No command collision:** installs `higgsfield`/`higgs` shims; the user's existing Hugging Face `hf.exe` is untouched.
+
+**Installed:** scroll-world skill manually copied from audited clone (`f941ef9`) to `~/.claude/skills/scroll-world` (not via marketplace — pins audited bytes). `@higgsfield/cli@1.1.13` installed globally after inspection; `higgsfield --version` verified.

@@ -10,13 +10,15 @@ Process source: `WaterTreatmentProcess_High-Res.png` (8-stage flow, follow numbe
 - [ ] Pattern D — Adversarial Code Review: review assembled page before "done"
 - [ ] Pattern P — Release Gate: only if we deploy publicly
 
-## Phase A — Environment & accounts (blocked on user)
-- [ ] User creates Higgsfield account (higgsfield.ai) + workspace with credits
-- [ ] Install `higgsfield` CLI, run `higgsfield auth login` (interactive — user runs via `! higgsfield auth login`)
-- [ ] Install ffmpeg + ffprobe (winget) — currently NOT on PATH
-- [ ] Install scroll-world skill: `/plugin install scroll-world@scroll-world` in Claude Code
-- [ ] `pip install pillow` (for optional background knockout)
-- [x] Python 3.12 present, Node present, git present
+## Phase A — Environment & accounts
+- [ ] User creates Higgsfield account (higgsfield.ai) + workspace with credits  ← ONLY REMAINING BLOCKER
+- [ ] User runs `! higgsfield auth login` (interactive OAuth; CLI 1.1.13 already installed + audited)
+- [x] Install ffmpeg + ffprobe (winget Gyan.FFmpeg 8.1.2; in user PATH)
+- [x] Install scroll-world skill — manual copy from audited clone f941ef9 (pins audited bytes)
+- [x] Pillow present (12.1.1)
+- [x] Python 3.12 present, Node present, git present (repo init'd, blueprint commit 17d9199)
+- [x] Security audits: scroll-world repo CLEAN; @higgsfield/cli 1.1.13 npm wrapper CLEAN (see tasks/security_audit.md)
+- [x] init.sh preflight: all PASS except higgsfield auth (expected)
 
 ## Phase B — Blueprint artifacts (Gatekeeper: user approval before code/credits)
 - [x] Answers to question matrix collected (2026-07-12: all defaults accepted)
