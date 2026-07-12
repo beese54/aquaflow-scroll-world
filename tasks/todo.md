@@ -43,7 +43,9 @@ before any generation; fallbacks = mini tier → 6 scenes → wait for renewal.
 - [ ] Stills for scenes 2–7 (concurrent), review gate
 - [ ] Legs 1–6 SEQUENTIAL: extract prev leg's last frame → leg-gate eyeball check → chain as --start-image (log below)
 - [ ] Encode 7 legs native-res desktop (GOP 8, crf 20); 720p mobile variants
-- Leg-gate log: (append leg N last-frame verdicts here)
+- Leg-gate log:
+  - Leg 1 (Reservoir): PASS — last frame is a centered, forward-facing close-up of the intake pipe mouth; ideal handoff for leg 2 "enter the pipe → emerge at waterworks". Source 1280x720@24fps, 5.04s; encoded 1.7 MB.
+- Credit log: 210 start → 208 after still 1 (2cr) → 190.5 after leg 1 (17.5cr). Spend to date 19.5cr, projection on track (136.5 total).
 
 ## Phase E — Page assembly & QA
 - [ ] scrub-engine.js config: sections, clips, connectors, pacing, copy
