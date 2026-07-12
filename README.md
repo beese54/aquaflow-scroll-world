@@ -20,7 +20,9 @@ python -m http.server 8123   # any static server works
 ## How it was built
 
 1. The journey storyboard comes from a standard 8-stage water treatment process diagram
-   (`WaterTreatmentProcess_High-Res.png`).
+   (reservoir → coagulation/flocculation → sedimentation → filtration → disinfection →
+   biologically activated carbon → dosing/clear water tank → service reservoir → city).
+   The diagram itself is a third-party image and is not included in this repo.
 2. Seven scene stills were generated with **Nano Banana Pro**, then seven 5-second
    camera "legs" with **Seedance 2.0** (fast mode) — both via the
    [Higgsfield CLI](https://github.com/higgsfield-ai/cli).
