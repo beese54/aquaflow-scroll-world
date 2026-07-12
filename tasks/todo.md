@@ -28,14 +28,22 @@ Process source: `WaterTreatmentProcess_High-Res.png` (8-stage flow, follow numbe
 - [x] init.sh — env bootstrap (ffmpeg check, higgsfield auth check, pillow)
 - [ ] GATE: user approves blueprint (B2)
 
-## Phase C — Spike (1 scene, cheap validation)
-- [ ] Generate 1 still (gpt_image_2) + 1 dive-in clip (seedance_2_0), encode, scrub in browser
+## Architecture amendment (2026-07-12, user approved)
+Switched B (dive-in + 6 connectors, 13 videos, ~248cr) → **A (continuous forward take, 7 legs, ~140cr)**
+to fit the Higgsfield Start plan (200 credits/month). Concept bonus: forward-only camera = water
+flowing downstream. Pricing gate added: verify real per-model credit costs via CLI post-auth
+before any generation; fallbacks = mini tier → 6 scenes → wait for renewal.
+
+## Phase C — Spike (1 scene, ~20 credits)
+- [ ] PRICING GATE: real credit costs from CLI; confirm ≤160cr projection
+- [ ] Generate 1 still + leg 0 (chain model per pricing gate), encode, scrub in browser
 - [ ] User approves art direction before batch generation
 
-## Phase D — Full asset generation
-- [ ] N scene stills (concurrent), review gate
-- [ ] Dive-in clips (N) + connector clips (N−1) with boundary-frame handoff
-- [ ] Encode 1080p desktop (GOP 8, crf 20); 720p mobile variants if opted in
+## Phase D — Full asset generation (architecture A)
+- [ ] Stills for scenes 2–7 (concurrent), review gate
+- [ ] Legs 1–6 SEQUENTIAL: extract prev leg's last frame → leg-gate eyeball check → chain as --start-image (log below)
+- [ ] Encode 7 legs native-res desktop (GOP 8, crf 20); 720p mobile variants
+- Leg-gate log: (append leg N last-frame verdicts here)
 
 ## Phase E — Page assembly & QA
 - [ ] scrub-engine.js config: sections, clips, connectors, pacing, copy

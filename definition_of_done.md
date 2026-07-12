@@ -2,15 +2,17 @@
 
 Each criterion names the check that verifies it. A criterion that cannot fail is decoration.
 
-## Assets
+## Assets (architecture A — continuous forward take, amended 2026-07-12)
 - [ ] **7 scene stills exist** at 3:2, 2k, in `assets/stills/` — verify: `ls assets/stills | wc -l` = 7; spot-check dimensions with Pillow.
-- [ ] **13 encoded clips exist** (7 dive-in + 6 connectors) in `assets/clips/desktop/` — verify: `ffprobe` each reports 1920x1080, and count = 13.
-- [ ] **13 mobile clips exist** in `assets/clips/mobile/` at 1280x720 — verify: `ffprobe` loop.
-- [ ] **User approved the spike** (scene 1 still + dive-in scrubbed in browser) before scenes 2–7 were generated — verify: approval recorded in tasks/todo.md.
+- [ ] **7 encoded legs exist** (no connectors in arch A) in `assets/clips/desktop/` at native resolution (never upscaled) — verify: `ffprobe` each; count = 7.
+- [ ] **7 mobile clips exist** in `assets/clips/mobile/` at 720p (or native w/ GOP 4) — verify: `ffprobe` loop.
+- [ ] **Total generation spend ≤ 160 credits** (target 140) — verify: `higgsfield workspace list` credit delta before/after, recorded in tasks/todo.md.
+- [ ] **Each leg's last frame was reviewed before the next leg was generated** (clean forward drift) — verify: leg-gate log in tasks/todo.md.
+- [ ] **User approved the spike** (scene 1 still + leg 0 scrubbed in browser) before scenes 2–7 were generated — verify: approval recorded in tasks/todo.md.
 - [ ] **User approved all 7 stills** before video generation — verify: approval recorded in tasks/todo.md.
 
 ## Seams & scroll behavior
-- [ ] **Seam continuity**: for every consecutive clip pair (k, k+1), last frame of k vs first frame of k+1 pixel-diff (RMSE via Pillow/ffmpeg) below agreed threshold — verify: `python qa/seam_diff.py` exits 0 and prints per-seam scores.
+- [ ] **Seam continuity**: for each of the 6 leg-to-leg seams, last frame of leg k vs first frame of leg k+1 pixel-diff (RMSE via Pillow/ffmpeg) below agreed threshold — verify: `python qa/seam_diff.py` exits 0 and prints per-seam scores. (Arch A seams are frame handoffs, so these should be near-zero.)
 - [ ] **Scroll scrub works end-to-end**: headless Chromium script scrolls 0% → 100% in steps, screenshots at each section boundary; screenshots show the correct scene — verify: `node qa/scrub_test.mjs` exits 0.
 - [ ] **Copy pinned per section**: all 7 sections render eyebrow/headline/body matching specification.json — verify: scrub_test asserts DOM text.
 
