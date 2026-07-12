@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AquaFlow — follow the water</title>
+  <meta name="description" content="Scroll to follow a drop of water from the reservoir through eight treatment stages to the city." />
+  <style>
+    :root, .sw-root {
+      --sw-bg: #F0F3F6;          /* == scene background colour (sampled) */
+      --sw-ink: #1B3F8B;
+      --sw-ink-soft: #5A6B8C;
+      --sw-accent: #29ABE2;
+      --sw-font-display: "Nunito Sans", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      --sw-font-body: "Nunito Sans", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+  <noscript>
+    <div style="max-width:720px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#1B3F8B;">
+      <h1>AquaFlow — follow the water</h1>
+      <img src="assets/stills/scene1.webp" alt="Isometric diorama of a rain-fed catchment reservoir" style="max-width:100%;border-radius:12px;" />
+      <ol>
+        <li><strong>Source</strong> — rainfall gathers in the catchment reservoir; raw water enters the intake.</li>
+        <li><strong>Coagulation &amp; flocculation</strong> — dosed coagulant binds impurities into flocs.</li>
+        <li><strong>Sedimentation</strong> — flocs settle out of the water column.</li>
+        <li><strong>Filtration</strong> — layered media traps the fine particles.</li>
+        <li><strong>Disinfection</strong> — the winding contact tank inactivates pathogens.</li>
+        <li><strong>Biologically activated carbon</strong> — polishes taste, odour and organics.</li>
+        <li><strong>Balanced, stored, delivered</strong> — final dosing, the clear water tank, and service reservoirs feed the city.</li>
+      </ol>
+      <p>Enable JavaScript to take the full scroll-through flight.</p>
+    </div>
+  </noscript>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'AquaFlow', href: '#top' },
+      hint: 'scroll to follow the water',
+      diveScroll: 1.5,
+      crossfade: 0.08,
+      sections: [
+        {
+          id: 'reservoir', label: 'Reservoir',
+          still: 'assets/stills/scene1.webp',
+          clip: 'assets/clips/desktop/leg1.mp4',
+          clipMobile: 'assets/clips/mobile/leg1-m.mp4',
+          accent: '#29ABE2',
+          scroll: 1.8, linger: 0.35,
+          eyebrow: 'STAGE 01 — SOURCE',
+          title: 'It starts with rain.',
+          body: 'Rainfall gathers in the catchment reservoir. Raw water enters the intake and begins its journey to the waterworks.',
+          tags: ['Catchment', 'Raw water'],
+        },
+        {
+          id: 'coagulation', label: 'Coagulation',
+          still: 'assets/stills/scene2.webp',
+          clip: 'assets/clips/desktop/leg2.mp4',
+          clipMobile: 'assets/clips/mobile/leg2-m.mp4',
+          accent: '#0071BC',
+          eyebrow: 'STAGE 02 — COAGULATION & FLOCCULATION',
+          title: 'Particles cling together.',
+          body: 'Coagulant is dosed and gentle mixing binds fine impurities into heavier clusters called flocs.',
+          tags: ['Rapid mix', 'Floc formation'],
+        },
+        {
+          id: 'sedimentation', label: 'Sedimentation',
+          still: 'assets/stills/scene3.webp',
+          clip: 'assets/clips/desktop/leg3.mp4',
+          clipMobile: 'assets/clips/mobile/leg3-m.mp4',
+          accent: '#F0776B',
+          eyebrow: 'STAGE 03 — SEDIMENTATION',
+          title: 'Gravity does the heavy lifting.',
+          body: 'Flocs settle out of the water column, carrying the largest particles to the tank floor for removal.',
+          tags: ['Settling', 'Sludge removal'],
+        },
+        {
+          id: 'filtration', label: 'Filtration',
+          still: 'assets/stills/scene4.webp',
+          clip: 'assets/clips/desktop/leg4.mp4',
+          clipMobile: 'assets/clips/mobile/leg4-m.mp4',
+          accent: '#00A99D',
+          eyebrow: 'STAGE 04 — FILTRATION',
+          title: 'Down to the finest grain.',
+          body: 'Water passes through layered filter media, trapping the fine particles sedimentation leaves behind.',
+          tags: ['Sand', 'Anthracite', 'Gravel'],
+        },
+        {
+          id: 'disinfection', label: 'Disinfection',
+          still: 'assets/stills/scene5.webp',
+          clip: 'assets/clips/desktop/leg5.mp4',
+          clipMobile: 'assets/clips/mobile/leg5-m.mp4',
+          accent: '#1B3F8B',
+          eyebrow: 'STAGE 05 — DISINFECTION',
+          title: 'Nothing harmful survives.',
+          body: 'Disinfectant works through the winding contact tank, inactivating bacteria and viruses.',
+          tags: ['Contact time'],
+        },
+        {
+          id: 'bac', label: 'BAC',
+          still: 'assets/stills/scene6.webp',
+          clip: 'assets/clips/desktop/leg6.mp4',
+          clipMobile: 'assets/clips/mobile/leg6-m.mp4',
+          accent: '#0071BC',
+          eyebrow: 'STAGE 06 — BIOLOGICALLY ACTIVATED CARBON',
+          title: 'Polished by nature.',
+          body: 'Biologically activated carbon strips residual organics and the compounds that affect taste and odour.',
+          tags: ['Taste', 'Odour', 'Organics'],
+        },
+        {
+          id: 'delivery', label: 'To the city',
+          still: 'assets/stills/scene7.webp',
+          clip: 'assets/clips/desktop/leg7.mp4',
+          clipMobile: 'assets/clips/mobile/leg7-m.mp4',
+          accent: '#29ABE2',
+          scroll: 2.0, linger: 0.45,
+          eyebrow: 'STAGE 07 — READY FOR THE CITY',
+          title: 'Balanced, stored, delivered.',
+          body: 'Final dosing of fluoride, ammonia, chlorine and lime balances the water before it rests in the clear water tank and flows via service reservoirs to homes and industry.',
+          tags: ['Fluoride', 'Chlorine', 'Lime'],
+          cta: { primary: { label: 'Book a plant tour', href: '#' },
+                 secondary: { label: 'Our water quality', href: '#' } },
+        },
+      ],
+      connectors: [],
+    });
+  </script>
+</body>
+</html>
