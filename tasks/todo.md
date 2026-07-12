@@ -45,7 +45,9 @@ before any generation; fallbacks = mini tier → 6 scenes → wait for renewal.
 - [ ] Encode 7 legs native-res desktop (GOP 8, crf 20); 720p mobile variants
 - Leg-gate log:
   - Leg 1 (Reservoir): PASS — last frame is a centered, forward-facing close-up of the intake pipe mouth; ideal handoff for leg 2 "enter the pipe → emerge at waterworks". Source 1280x720@24fps, 5.04s; encoded 1.7 MB.
-- Credit log: 210 start → 208 after still 1 (2cr) → 190.5 after leg 1 (17.5cr). Spend to date 19.5cr, projection on track (136.5 total).
+  - Leg 2 (Coagulation): PASS — ends low over the swirling tank, forward drift, paddle in frame; clean handoff.
+  - Leg 3 attempt 1: FAIL — mid-clip journey to sedimentation was perfect, but Seedance DISSOLVED BACK to the start frame in the final second (loop-closure quirk; ghosting visible at t=4.2s). Lesson: add "no dissolves, no fades, never looping back to the starting view" + "camera remains in [scene], never turns back" to every leg prompt. Applied to legs 3-7. Retry 1/2 in flight.
+- Credit log: 210 start → 208 (still 1) → 190.5 (leg 1) → 178.5 (stills 2-7) → 161 (leg 2) → 143.5 (leg 3 attempt 1, FAILED asset). Re-roll drops projected end-reserve from ~73.5 to ~56. Within retry budget.
 
 ## Phase E — Page assembly & QA
 - [ ] scrub-engine.js config: sections, clips, connectors, pacing, copy
