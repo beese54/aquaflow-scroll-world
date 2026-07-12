@@ -12,6 +12,7 @@
     "target_spend": "<= 140 credits (7 stills + 7 legs), leaving >= 60 credits (~3 video re-rolls) headroom",
     "pricing_gate": "AFTER auth, pull real per-model credit costs from the CLI before any generation; if actual cost projects over 160 credits, STOP and offer: mini tier for whole chain, or 6 scenes (merge Disinfection+BAC), or wait for monthly renewal - user chooses",
     "model_ladder": "seedance_2_0 fast mode IF it frame-locks (--start-image) at fast pricing; else seedance_2_0_mini (frame-locks, 720p - acceptable, never upscale); std mode only if budget allows",
+    "locked_config": "2026-07-12 pricing gate PASSED via `higgsfield generate cost`: stills nano_banana_pro 3:2 2k = 2cr; legs seedance_2_0 --mode fast --resolution 720p --duration 5 --generate_audio false = 17.5cr (8s=28cr, mini 8s=20cr, std 1080p 8s=72cr rejected). Projection: 7 stills + 7 legs = 136.5cr of 210 available; headroom ~73cr (~4 re-rolls). Optional: re-render finale leg at 8s (28cr) if >= 30cr remain after batch.",
     "zero_credit_items": "encoding, mobile encodes, QA, page assembly (all local ffmpeg/browser work)"
   },
   "generation": {
