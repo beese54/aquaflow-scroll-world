@@ -1,6 +1,6 @@
 {
   "project": "immersive-water-treatment-landing-page",
-  "updated": "2026-07-12",
+  "updated": "2026-07-16",
   "legend": { "statuses": ["pending", "blocked_on_user", "in_progress", "done"] },
   "tasks": [
     { "id": "A1", "phase": "A-setup", "title": "git init repo + first commit of blueprint artifacts (17d9199)", "status": "done", "depends_on": [] },
@@ -23,6 +23,7 @@
     { "id": "E1", "phase": "E-assembly", "title": "index.html assembled: 7 sections, copy, pacing, crossfade 0.12, noscript", "status": "done", "depends_on": ["D5"] },
     { "id": "E2", "phase": "E-assembly", "title": "QA green: seam_diff 6/6 (amended threshold, visually verified); scrub_test 16/16", "status": "done", "depends_on": ["E1"] },
     { "id": "E3", "phase": "E-assembly", "title": "QA green: mobile -m.mp4 served, reduced-motion stills-only, noscript present, 14.6/11.6 MB", "status": "done", "depends_on": ["E1", "D6"] },
-    { "id": "E4", "phase": "E-assembly", "title": "Self-review complete; review section written in tasks/todo.md; residual risks documented", "status": "done", "depends_on": ["E2", "E3"] }
+    { "id": "E4", "phase": "E-assembly", "title": "Self-review complete; review section written in tasks/todo.md; residual risks documented", "status": "done", "depends_on": ["E2", "E3"] },
+    { "id": "F1", "phase": "F-deploy", "title": "Dockerfile for Northflank: nginx-unprivileged 1.29-alpine (non-root, port 8080), nginx.conf with healthz + immutable asset caching, .dockerignore; local build + smoke test PASS (200s, 206 range requests, correct MIME)", "status": "done", "depends_on": ["E4"] }
   ]
 }

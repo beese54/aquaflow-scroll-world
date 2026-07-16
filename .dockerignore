@@ -1,0 +1,21 @@
+# Keep the build context to what the image actually serves.
+.git
+.gitignore
+.claude
+node_modules
+content
+qa
+tasks
+# Root-level recordings / source diagram (local-only, not in git either)
+*.mp4
+WaterTreatmentProcess_High-Res.png
+# Project docs & tooling not served by the site
+*.md
+package.json
+package-lock.json
+specification.json
+progress_tracking.json
+init.sh
+spike.html
+Dockerfile
+.dockerignore
